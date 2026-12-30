@@ -1,0 +1,17 @@
+[Unit]
+Description=Uptriva VMware Connector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vmware-connector
+ExecStart=/opt/vmware-connector/vmware-connector -config /etc/vmware-connector/config.yaml
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectHome=true
+ReadWritePaths=/opt/vmware-connector
+
+[Install]
+WantedBy=multi-user.target

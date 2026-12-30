@@ -1,0 +1,8 @@
+services:
+  vmware-connector:
+    image: ghcr.io/uptriva/vmware-connector:latest
+    restart: unless-stopped
+    volumes:
+      - ./config.yaml:/etc/vmware-connector/config.yaml:ro
+    ports:
+      - "9100:9100"
